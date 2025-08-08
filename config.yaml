@@ -1,0 +1,47 @@
+# Global configuration for the music recommendation pipeline
+
+# Paths
+database_path: "data/fingerprints.db"          # SQLite DB for audio fingerprints
+embedding_file: "data/all_track_embeddings.npy" # NumPy file storing CLAP embeddings
+feature_file: "data/features.json"              # JSON/CSV file with extracted features
+faiss_index_file: "data/faiss.index"            # Serialized FAISS index
+
+# Ollama settings
+ollama_model: "qwen2.5vl:3b"
+ollama_options:
+  num_predict: 160         # cap the number of generated tokens
+  temperature: 0.7
+  stop:
+    - "</END>"            # stop token appended to prompts
+
+# Sequencing policies
+
+# Smooth mode prioritises small changes in mood, tempo, key and energy.
+smooth_policy:
+  contrast_every: 0        # never force contrast (0 means disabled)
+  smooth_w:
+    style: 0.2
+    mood: 1.0
+    tempo: 0.6
+    key: 0.4
+    energy: 0.5
+  contrast_w: 1.0          # unused in smooth mode
+  mood_thr: 0.2            # allowed mood difference when forcing contrast (not used here)
+  bpm_thr: 10              # allowed BPM difference during contrast slots
+  key_thr: 2               # allowed key difference (circle of fifths distance) during contrast
+  tempo_cap: 10            # penalty cap for tempo differences
+
+# Contrast mode inserts a stylistic jump every N tracks while keeping mood/tempo constraints.
+contrast_policy:
+  contrast_every: 3        # insert a contrast track every 3 tracks
+  smooth_w:
+    style: 0.2
+    mood: 1.0
+    tempo: 0.6
+    key: 0.4
+    energy: 0.5
+  contrast_w: 1.0          # magnitude of stylistic dissimilarity rewarded in contrast slots
+  mood_thr: 0.2            # maximum mood distance allowed in contrast slots
+  bpm_thr: 10              # maximum BPM difference in contrast slots
+  key_thr: 2               # maximum circle-of-fifths distance in contrast slots
+  tempo_cap: 10            # penalty cap for tempo differences

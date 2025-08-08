@@ -1,0 +1,16 @@
+# Core dependencies for the music recommendation system
+numpy>=1.23
+scipy>=1.9
+torch>=2.0
+soundfile>=0.12
+faiss-cpu>=1.7
+pyyaml>=6.0
+musicnn>=0.2
+laion-clap @ git+https://github.com/LAION-AI/CLAP.git#egg=laion_clap
+hdbscan>=0.8
+scikit-learn>=1.2
+dejavu-python3>=0.6  # Shazam-style fingerprinting
+rich>=13.3  # pretty console output
+
+# Optional: these packages may require manual installation or conda
+# essentia  # install separately via conda (pip installation may fail)
