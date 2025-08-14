@@ -130,6 +130,4 @@ This script will:
 
 The resulting playlist (list of track IDs, titles, and explanations) is printed to the console.
 
-## Contributing
 
-This repository is provided as a starting point for your own experiments.  Feel free to open issues or pull requests if you find bugs or want to add features.  All code is released under the MIT licence.
